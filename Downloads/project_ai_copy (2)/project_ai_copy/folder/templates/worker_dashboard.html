@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Worker Dashboard | RAG PMS</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI;
+}
+
+body{
+background:#f1f5f9;
+}
+
+/* LAYOUT */
+
+.layout{
+display:flex;
+min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+width:240px;
+background:#0f172a;
+color:white;
+padding:30px;
+}
+
+.sidebar h2{
+margin-bottom:40px;
+}
+
+.sidebar ul{
+list-style:none;
+}
+
+.sidebar li{
+padding:12px;
+margin-bottom:10px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.sidebar li:hover{
+background:#1e293b;
+}
+
+.active{
+background:#16a34a;
+}
+
+/* MAIN */
+
+.main{
+flex:1;
+padding:40px;
+}
+
+.main h2{
+margin-bottom:5px;
+}
+
+.role{
+color:#64748b;
+margin-bottom:25px;
+}
+
+/* SUMMARY CARDS */
+
+.cards{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+margin-bottom:30px;
+}
+
+.card-small{
+background:white;
+padding:20px;
+border-radius:12px;
+box-shadow:0 6px 15px rgba(0,0,0,0.05);
+text-align:center;
+}
+
+.card-small h3{
+font-size:26px;
+color:#16a34a;
+}
+
+/* GRID */
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:25px;
+}
+
+/* CARD */
+
+.card{
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 8px 25px rgba(0,0,0,0.05);
+}
+
+/* TASKS */
+
+.task{
+display:flex;
+justify-content:space-between;
+background:#f9fafb;
+padding:10px;
+border-radius:8px;
+margin-bottom:10px;
+}
+
+.badge{
+padding:4px 10px;
+border-radius:20px;
+font-size:12px;
+}
+
+.assigned{
+background:#dbeafe;
+color:#1d4ed8;
+}
+
+.inprogress{
+background:#fef3c7;
+color:#92400e;
+}
+
+.completed{
+background:#d1fae5;
+color:#065f46;
+}
+
+/* NOTIFICATIONS */
+
+.notification{
+background:#ecfdf5;
+border-left:4px solid #16a34a;
+padding:12px;
+border-radius:8px;
+margin-bottom:12px;
+}
+
+.notification-title{
+font-weight:600;
+margin-bottom:5px;
+}
+
+.notification p{
+font-size:14px;
+color:#334155;
+white-space:pre-line;
+}
+
+/* PERFORMANCE */
+
+.progress{
+width:100%;
+height:10px;
+background:#e5e7eb;
+border-radius:10px;
+margin-top:10px;
+}
+
+.fill{
+height:10px;
+background:#16a34a;
+border-radius:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<h2>RAG PMS</h2>
+
+<ul>
+<li class="active">Dashboard</li>
+<li>My Modules</li>
+<li>Performance</li>
+<li><a href="/notifications">Notifications</a></li>
+<li><a href="/logout" style="color:white;text-decoration:none;">Logout</a></li>
+</ul>
+
+</div>
+
+
+<!-- MAIN -->
+
+<div class="main">
+
+<h2>Welcome {{ user.name }}</h2>
+<p class="role">Role: {{ user.role }}</p>
+
+
+<!-- SUMMARY CARDS -->
+
+<div class="cards">
+
+<div class="card-small">
+<h3>{{ tasks|length }}</h3>
+<p>Assigned Tasks</p>
+</div>
+
+<div class="card-small">
+<h3>{{ notifications|length }}</h3>
+<p>Notifications</p>
+</div>
+
+<div class="card-small">
+<h3>
+{% if performance %}
+{{ performance.tasks_completed }}
+{% else %}
+0
+{% endif %}
+</h3>
+<p>Completed Tasks</p>
+</div>
+
+<div class="card-small">
+<h3>
+{% if performance %}
+{{ performance.efficiency_score }}%
+{% else %}
+0%
+{% endif %}
+</h3>
+<p>Efficiency</p>
+</div>
+
+</div>
+
+
+<div class="grid">
+
+<!-- TASKS -->
+
+<div class="card">
+
+<h3>My Tasks</h3>
+
+{% if tasks %}
+
+{% for task in tasks %}
+
+<div class="task">
+
+<span>{{ task.title }}</span>
+
+<span class="badge
+{% if task.status == 'Assigned' %}assigned
+{% elif task.status == 'In Progress' %}inprogress
+{% elif task.status == 'Completed' %}completed
+{% endif %}
+">
+
+{{ task.status }}
+
+</span>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<p>No tasks assigned yet</p>
+
+{% endif %}
+
+</div>
+<div class="card">
+
+<h3>My Modules</h3>
+
+{% if modules %}
+
+{% for module in modules %}
+
+<div class="task">
+
+<span>{{ module.module_name }}</span>
+
+<span class="badge assigned">Assigned</span>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<p>No modules assigned yet</p>
+
+{% endif %}
+
+</div>
+
+
+<!-- NOTIFICATIONS -->
+
+<div class="card">
+
+<h3>Recent Notification</h3>
+
+{% if latest_notification %}
+
+<div class="notification-card">
+
+{% if "Module" in latest_notification.message %}
+<strong>🧩 Module Assignment</strong>
+{% else %}
+<strong>📁 Project Assignment</strong>
+{% endif %}
+
+<p>{{ latest_notification.message }}</p>
+
+</div>
+
+{% else %}
+
+<p>No notifications yet</p>
+
+{% endif %}
+
+</div>
+
+
+<!-- PERFORMANCE -->
+
+<div class="card">
+
+<h3>Performance</h3>
+
+{% if performance %}
+
+<p><b>Tasks Completed:</b> {{ performance.tasks_completed }}</p>
+
+<p><b>Efficiency:</b> {{ performance.efficiency_score }}%</p>
+
+<div class="progress">
+
+<div class="fill"
+style="width: {{ performance.efficiency_score }}%;">
+
+</div>
+
+</div>
+
+{% else %}
+
+<p>No performance data available</p>
+
+{% endif %}
+
+</div>
+
+
+<!-- ACTIVITY -->
+
+<div class="card">
+
+<h3>Activity</h3>
+
+<p>Latest updates about your work will appear here.</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

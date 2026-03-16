@@ -1,0 +1,45 @@
+Core Identity
+fixed requirements
+sequential lifecycle
+formal documentation
+phase approvals
+
+Waterfall is a linear, sequential model where development proceeds phase-by-phase with fixed requirements and formal documentation.
+
+Mandatory Activation Signals (At least 2 required)
+
+Requirements defined upfront
+
+Sequential development phases
+
+Formal documentation
+
+Phase approval / sign-off
+
+Fixed scope
+
+Strong Supporting Signals
+
+Government project
+
+Regulatory compliance
+
+Contract-based development
+
+Documentation-heavy
+
+Deactivation Conditions
+
+Do NOT select Waterfall if:
+
+Evolving requirements mentioned
+
+Continuous iteration described
+
+Risk mitigation central
+
+Startup / fast-paced environment
+
+Change Flexibility Level
+
+Very Low

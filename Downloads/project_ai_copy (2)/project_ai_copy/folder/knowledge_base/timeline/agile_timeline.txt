@@ -1,0 +1,7 @@
+In the Agile development model, the project timeline is divided into multiple short iterations or sprints.
+Typically, requirement analysis and planning take around 10 percent of the total project duration.
+System design overlaps with development and occupies approximately 15 percent of the timeline.
+The majority of time, about 50 percent, is spent on iterative implementation and development through multiple sprints.
+Testing is performed continuously and accounts for around 20 percent of the overall timeline.
+Deployment and buffer activities take the remaining 5 percent.
+Agile timelines emphasize flexibility, overlapping phases, and continuous delivery within fixed deadlines.

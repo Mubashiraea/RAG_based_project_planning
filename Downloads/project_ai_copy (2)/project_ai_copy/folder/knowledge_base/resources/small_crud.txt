@@ -1,0 +1,13 @@
+Project Type: Internal Business Portal
+Architecture: Layered Architecture
+SDLC Model: Waterfall
+Complexity: Low
+Timeline: 3 months
+
+Team Composition:
+Developers: 3
+Testers: 1
+Project Manager: 1
+
+Description:
+Small CRUD-based application with predictable workflows and moderate user base.

@@ -1,0 +1,13 @@
+Project Type: AI-Based Predictive Analytics System
+Architecture: Microservices
+SDLC Model: Agile
+Complexity: Very High
+Timeline: 8 months
+
+Team Composition:
+Developers: 10
+Testers: 3
+Project Manager: 1
+
+Description:
+Machine learning components, data processing pipelines, high computational complexity.

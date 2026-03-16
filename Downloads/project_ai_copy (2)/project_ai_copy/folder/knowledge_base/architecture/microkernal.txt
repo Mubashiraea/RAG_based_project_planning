@@ -1,0 +1,83 @@
+Microkernel Architecture is built around a stable core system that provides essential functionality, while additional features are implemented as plug-ins or extensions.
+Microkernel architecture consists of a minimal core system with plugin-based extensions.
+
+Core Characteristics
+plugin
+extension
+plugin architecture
+modular extensions
+customizable features
+stable core
+
+stable core system
+
+plugin-based architecture
+
+customizable functionality
+
+Decision Signals
+
+Choose Microkernel when:
+
+system requires plugin-based extensions
+
+clients require customizable features
+
+core functionality must remain stable
+
+Best Fit Scenarios
+
+workflow engines
+
+IDE platforms
+
+product platforms with plugins
+Core Characteristics
+
+Stable and minimal core
+
+Plugin-based extensibility
+
+Client-specific customization
+
+High flexibility for feature additions
+
+Core remains unchanged while extensions evolve
+
+Decision Signals
+
+Microkernel architecture is selected when:
+
+The system requires plugin-based extensibility
+
+Different clients need different features
+
+A stable core must remain unchanged
+
+Frequent feature additions are expected
+
+Customization without modifying core logic is critical
+
+Not Recommended When
+
+The application is simple and CRUD-based
+
+No extensibility is required
+
+Initial design complexity must be minimal
+
+Best Fit Scenarios
+
+Workflow engines
+
+Scheduling systems
+
+IDEs and extensible platforms
+
+Multi-tenant systems with client-specific features
+
+Product platforms with optional modules
+
+Why This Architecture
+
+Microkernel architecture enables flexibility while preserving core system stability, making it ideal for customizable platforms.

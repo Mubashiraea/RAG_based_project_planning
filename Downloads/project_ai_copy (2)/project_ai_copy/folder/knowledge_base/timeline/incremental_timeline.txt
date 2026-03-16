@@ -1,0 +1,7 @@
+The Incremental model divides the project into multiple functional increments delivered over time.
+Initial requirement analysis and planning take around 15 percent of the total duration.
+System design occupies approximately 15 percent.
+Each increment of development collectively takes around 40 percent.
+Testing is performed for every increment and accounts for about 20 percent.
+Final integration and deployment take the remaining 10 percent.
+This model allows early delivery while maintaining a structured timeline.

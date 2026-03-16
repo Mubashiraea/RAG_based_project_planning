@@ -1,0 +1,83 @@
+The MERN technology stack consists of MongoDB, Express.js, React.js, and Node.js and is widely used for building modern, full-stack web applications.
+React provides a dynamic and responsive user interface, while Node.js and Express.js handle backend services and APIs.
+MongoDB offers flexible, document-based data storage suitable for rapidly evolving applications.
+This stack supports real-time updates, scalability, and single-page application development.
+The MERN stack is ideal for interactive web platforms, online learning systems, and applications requiring high responsiveness and frequent UI updates.
+The MERN stack (MongoDB, Express.js, Angular, Node.js) is suitable for scalable, API-driven, and real-time web applications requiring full-stack JavaScript development. It supports modular architecture and asynchronous processing via Node.js. It is ideal for dashboard-based systems, SaaS platforms, collaboration tools, and applications requiring flexible data schemas.
+
+Situations Where It Should Be Used
+
+Real-time dashboards
+
+SaaS platforms
+
+Highly interactive frontend
+
+JSON-heavy APIs
+
+Flexible schema requirements
+
+Situations Where It Should NOT Be Used
+
+Strict relational integrity needed
+
+Highly transactional banking systems
+
+Heavy ML training pipelines
+Full-stack JavaScript ecosystem optimized for interactive, API-driven, real-time applications.
+
+🧱 Core Components
+
+MongoDB
+
+Express.js
+
+React.js
+
+Node.js
+
+🎯 Strong Positive Decision Signals
+
+Select MERN when description includes:
+
+“Single Page Application (SPA)”
+
+“Real-time dashboard”
+
+“Asynchronous APIs”
+
+“JSON-based communication”
+
+“Flexible schema”
+
+“Rapid UI updates”
+
+“WebSocket”
+
+“Highly interactive frontend”
+
+“Full-stack JavaScript”
+
+❌ Strong Negative Signals
+
+Do NOT choose MERN if:
+
+Strict relational schema required
+
+Complex transactional integrity
+
+Banking-grade consistency
+
+Heavy ML training pipeline
+
+Government compliance system
+
+🏗 Architecture Bias
+
+Common with:
+
+Microservices
+
+Event-driven
+
+Cloud-native

@@ -1,0 +1,31 @@
+<div class="card">
+
+<h3>Recent Notification</h3>
+
+{% if latest_notification %}
+
+<div class="notification-card">
+
+<div class="notification-header">
+
+{% if "Module" in latest_notification.message %}
+🧩 Module Assignment
+{% else %}
+📁 Project Assignment
+{% endif %}
+
+</div>
+
+<div class="notification-body">
+{{ latest_notification.message }}
+</div>
+
+</div>
+
+{% else %}
+
+<p>No notifications yet.</p>
+
+{% endif %}
+
+</div>

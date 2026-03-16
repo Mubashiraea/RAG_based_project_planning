@@ -1,0 +1,13 @@
+Project Type: Large-Scale E-commerce Platform
+Architecture: Microservices
+SDLC Model: Agile
+Complexity: High
+Timeline: 6 months
+
+Team Composition:
+Developers: 8
+Testers: 3
+Project Manager: 1
+
+Description:
+High scalability requirements, independent services, heavy traffic expected.

@@ -1,0 +1,109 @@
+The Incremental Software Development Life Cycle model develops a system in multiple small, functional builds. Each increment delivers a working subset of the system, adding new features progressively until the full product is completed.
+Incremental development delivers the system in predefined functional modules, where each release adds new features to a stable base.
+
+Mandatory Activation Signals (At least 2 required)
+
+Phased feature rollout
+
+Version-based releases (v1, v2, etc.)
+
+Core functionality delivered first
+
+Feature-by-feature expansion
+
+Modular build plan
+
+Progressive feature addition
+
+Strong Supporting Signals
+
+LMS
+
+CMS
+
+SaaS platform with staged modules
+
+Enterprise system with planned expansion
+
+Deactivation Conditions
+
+Do NOT select Incremental if:
+
+Continuous user feedback emphasized (→ Agile)
+
+Risk mitigation central theme (→ Spiral)
+
+Entire system delivered in one phase (→ Waterfall)
+
+Change Flexibility Level:
+
+Moderate
+🧱 Structural Characteristics
+
+System divided into modules
+
+Core functionality delivered early
+
+Subsequent builds extend capabilities
+
+Each increment goes through requirement → design → implementation → testing
+
+Working software available after each release
+
+🎯 Strong Decision Signals (Important for RAG Embedding)
+
+Select Incremental when the description includes:
+
+“Phased feature rollout”
+
+“Core features first”
+
+“Modular build”
+
+“Progressive feature addition”
+
+“Version 1, Version 2 releases”
+
+“Early delivery of basic functionality”
+
+“Stepwise expansion”
+
+“Feature-based releases”
+
+⚠️ When NOT to Use
+
+Requirements highly unstable and exploratory
+
+High-risk system needing continuous risk analysis
+
+Extremely small projects
+
+When full system must be delivered at once
+
+🏢 Best Fit Scenarios
+
+Learning Management Systems
+
+Content Management Systems
+
+Enterprise Portals
+
+SaaS Platforms
+
+E-commerce platforms with staged modules
+
+🏗 Architecture Compatibility
+
+Works well with:
+
+Microservices Architecture
+
+Modular Monolithic Architecture
+
+Layered Architecture
+
+🔄 Change Handling
+
+Moderate flexibility
+
+Changes can be incorporated in future increments

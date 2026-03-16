@@ -1,0 +1,13 @@
+Project Type: Social Media Platform
+Architecture: Space-Based Architecture
+SDLC Model: Agile
+Complexity: Very High
+Timeline: 9 months
+
+Team Composition:
+Developers: 15
+Testers: 5
+Project Manager: 2
+
+Description:
+Unpredictable traffic spikes, high concurrency, distributed in-memory scaling.

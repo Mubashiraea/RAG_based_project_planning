@@ -1,0 +1,87 @@
+The LAMP technology stack includes Linux, Apache, MySQL, and PHP and represents a traditional approach to web application development.
+It follows a stable and well-understood architecture suitable for small to medium-sized applications.
+The LAMP stack is easy to deploy, cost-effective, and widely supported.
+It is commonly used for basic content-driven websites and applications with fixed requirements.
+However, it offers limited flexibility for highly dynamic or large-scale systems.
+The LAMP stack (Linux, Apache, MySQL, PHP) represents a traditional monolithic web development environment suitable for small to medium-scale applications with fixed requirements. It is stable, cost-effective, and widely supported. However, it is not designed for high-concurrency, real-time, or distributed systems.
+
+Situations Where It Should Be Used
+
+Small content-driven websites
+
+Static or semi-dynamic applications
+
+Budget-constrained small projects
+
+Simple e-commerce portals
+
+Situations Where It Should NOT Be Used
+
+Large-scale distributed systems
+
+AI-integrated platforms
+
+Real-time event-driven systems
+
+Enterprise SaaS products
+Traditional monolithic, server-rendered, cost-effective web system.
+
+🧱 Core Components
+
+Linux
+
+Apache
+
+MySQL
+
+PHP
+
+🎯 Strong Positive Decision Signals
+
+Select LAMP when:
+
+“Server-side rendered pages”
+
+“Apache deployment”
+
+“PHP application”
+
+“Budget-constrained project”
+
+“Content-driven website”
+
+“Small to medium scale”
+
+“Fixed requirements”
+
+“Simple e-commerce portal”
+
+❌ Strong Negative Signals
+
+Do NOT choose LAMP if:
+
+High concurrency
+
+Real-time processing
+
+Distributed system
+
+AI-heavy
+
+Microservices-based
+
+Cloud-native architecture
+
+🏗 Architecture Bias
+
+Usually:
+
+Monolithic
+
+Layered
+
+Rarely:
+
+Event-driven
+
+Space-based

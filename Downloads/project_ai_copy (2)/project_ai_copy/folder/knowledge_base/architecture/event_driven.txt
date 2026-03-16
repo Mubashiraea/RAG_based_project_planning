@@ -1,0 +1,117 @@
+Event-Driven Architecture is centered around asynchronous communication using events. Components react to events rather than directly invoking one another.
+
+Overview
+IoT
+alerts
+notifications
+event processing
+asynchronous workflows
+real-time monitoring
+stream processing
+
+Event-Driven Architecture is built around asynchronous communication using events. Components produce and consume events through an event broker rather than directly invoking each other.
+
+Core Characteristics
+
+Asynchronous communication
+
+Loose coupling between services
+
+Event producers and event consumers
+
+Real-time responsiveness
+
+Scalable event processing
+
+Decision Signals
+
+Choose Event-Driven Architecture when the system involves:
+
+IoT devices or sensor data streams
+
+Real-time monitoring systems
+
+Event-based alerts or notifications
+
+Continuous data ingestion
+
+Streaming analytics
+
+Systems reacting to user or device events
+
+Best Fit Scenarios
+
+IoT monitoring platforms
+
+Healthcare monitoring systems
+
+Smart city platforms
+
+Financial transaction monitoring
+
+Notification systems
+
+Streaming analytics platforms
+
+Not Recommended When
+
+System requires strict synchronous workflows
+
+Predictable sequential execution is required
+
+Debugging simplicity is a priority
+
+Why This Architecture
+
+Event-Driven architecture enables scalable and responsive systems by decoupling producers and consumers through asynchronous event communication. It is particularly effective for IoT and real-time monitoring platforms where devices continuously generate data.
+Core Characteristics
+
+Asynchronous communication
+
+Loose coupling between components
+
+Event producers and event consumers
+
+High responsiveness
+
+Event-based workflows
+
+Decision Signals
+
+Event-driven architecture is selected when the system requires:
+
+Real-time or near real-time processing
+
+Asynchronous workflows
+
+Loose coupling between components
+
+Event propagation and reactions
+
+Systems that grow in complexity over time
+
+Not Recommended When
+
+The system has simple synchronous request–response flows
+
+Predictable execution order is required
+
+Debugging simplicity is a priority
+
+Best Fit Scenarios
+
+Real-time applications
+
+Notification systems
+
+IoT platforms
+
+Streaming analytics systems
+
+Ride-hailing and social platforms
+
+Systems reacting to user or system events
+
+Why This Architecture
+
+Event-driven architecture improves scalability and responsiveness by decoupling producers and consumers through asynchronous events.

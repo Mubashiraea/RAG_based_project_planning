@@ -1,0 +1,13 @@
+Project Type: Government Portal
+Architecture: Layered Architecture
+SDLC Model: Waterfall
+Complexity: Moderate
+Timeline: 6 months
+
+Team Composition:
+Developers: 6
+Testers: 2
+Project Manager: 1
+
+Description:
+Strict documentation requirements, fixed scope, compliance-focused development.

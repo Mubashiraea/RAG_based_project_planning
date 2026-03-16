@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>RAG-PMS Dashboard</title>
+
+<style>
+
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:#f3f4f6;
+}
+
+.layout{
+display:flex;
+min-height:100vh;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar{
+width:260px;
+background:linear-gradient(180deg,#0f172a,#0b1324);
+color:white;
+padding:30px 25px;
+}
+
+.logo{
+font-size:20px;
+font-weight:700;
+margin-bottom:40px;
+}
+
+.nav-links{
+list-style:none;
+padding:0;
+}
+
+.nav-item{
+margin-bottom:12px;
+border-radius:12px;
+}
+
+.nav-item a{
+display:block;
+padding:14px 18px;
+text-decoration:none;
+color:#cbd5e1;
+border-radius:12px;
+}
+
+.nav-item a:hover{
+background:#16a34a;
+color:white;
+}
+
+.nav-item.active a{
+background:#16a34a;
+color:white;
+}
+
+/* ================= MAIN ================= */
+
+.main{
+flex:1;
+padding:40px 60px;
+}
+
+.main h1{
+margin-bottom:35px;
+color:#1e293b;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:25px;
+}
+
+/* ================= CARDS ================= */
+
+.card{
+background:white;
+border-radius:18px;
+padding:25px 30px;
+box-shadow:0 8px 25px rgba(0,0,0,0.05);
+}
+
+.card-header{
+display:flex;
+justify-content:space-between;
+margin-bottom:20px;
+font-weight:600;
+color:#1e293b;
+}
+
+.badge{
+display:inline-block;
+padding:6px 14px;
+background:#e2e8f0;
+border-radius:30px;
+font-weight:600;
+color:#2563eb;
+}
+
+.evidence-box{
+margin-top:15px;
+background:#f8fafc;
+padding:15px;
+border-radius:10px;
+font-size:13px;
+color:#475569;
+border-left:4px solid #16a34a;
+}
+
+/* ================= TIMELINE ================= */
+
+.resource-box{
+display:flex;
+align-items:center;
+margin-bottom:15px;
+}
+
+.resource-label{
+width:120px;
+font-size:14px;
+color:#475569;
+}
+
+.progress{
+flex:1;
+height:8px;
+background:#e2e8f0;
+border-radius:10px;
+margin-right:10px;
+}
+
+.progress-bar{
+height:8px;
+background:#16a34a;
+border-radius:10px;
+}
+
+.count{
+font-weight:600;
+}
+
+/* ================= KPI ================= */
+
+.kpi-grid{
+display:flex;
+gap:20px;
+margin-top:20px;
+}
+
+.kpi-card{
+flex:1;
+padding:25px;
+border-radius:18px;
+background:white;
+box-shadow:0 8px 25px rgba(0,0,0,0.05);
+}
+
+.kpi-title{
+font-size:14px;
+color:#64748b;
+margin-bottom:10px;
+}
+
+.kpi-value{
+font-size:38px;
+font-weight:700;
+color:#16a34a;
+}
+
+.kpi-sub{
+font-size:12px;
+color:#94a3b8;
+}
+
+/* ================= COMPARISON ================= */
+
+.comparison-table{
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+}
+
+.comparison-table th{
+background:#f1f5f9;
+padding:12px;
+text-align:left;
+font-size:14px;
+}
+
+.comparison-table td{
+padding:12px;
+border-top:1px solid #e5e7eb;
+font-size:14px;
+}
+<style>
+
+.risk-container{
+    width:100%;
+    margin-bottom:25px;
+}
+
+.risk-card{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 25px;
+    border-radius:12px;
+    font-family:Arial, sans-serif;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    border-left:8px solid;
+}
+
+.risk-left h3{
+    margin:0;
+    font-size:20px;
+}
+
+.risk-sub{
+    margin-top:4px;
+    font-size:13px;
+    color:#666;
+}
+
+.risk-badge{
+    padding:10px 18px;
+    font-size:16px;
+    font-weight:bold;
+    border-radius:30px;
+    color:white;
+}
+
+.risk-high{
+    background:#fff5f5;
+    border-color:#e53935;
+}
+
+.risk-high .risk-badge{
+    background:#e53935;
+}
+
+.risk-medium{
+    background:#fff8e1;
+    border-color:#ffb300;
+}
+
+.risk-medium .risk-badge{
+    background:#ffb300;
+}
+
+.risk-low{
+    background:#e8f5e9;
+    border-color:#43a047;
+}
+
+.risk-low .risk-badge{
+    background:#43a047;
+}
+
+</style>
+
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<div class="sidebar">
+
+<h2 class="logo">RAG-PMS</h2>
+
+<ul class="nav-links">
+
+<li class="nav-item active">
+<a href="/dashboard">Dashboard</a>
+</li>
+
+
+
+<li class="nav-item">
+<a href="/team">Team</a>
+</li>
+
+
+
+<li class="nav-item">
+<a href="{{ url_for('modules_page') }}">Modules</a>
+</li>
+
+</ul>
+
+</div>
+
+<div class="main">
+
+<h1>Intelligent Project Planning</h1>
+<div class="risk-container">
+
+    <div class="risk-card
+        {% if risk == 'High' %}risk-high
+        {% elif risk == 'Medium' %}risk-medium
+        {% else %}risk-low
+        {% endif %}">
+
+        <div class="risk-left">
+            <h3>Project Risk Level</h3>
+            <p class="risk-sub">AI risk analysis based on complexity, timeline, team experience and skill coverage</p>
+        </div>
+
+        <div class="risk-right">
+            <span class="risk-badge">{{ risk }}</span>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<div class="card-header">
+<span>System Architecture</span>
+</div>
+
+<span class="badge">{{ architecture }}</span>
+
+<div class="evidence-box">
+<strong>Knowledge Evidence:</strong>
+<p>{{ architecture_evidence }}</p>
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-header">
+<span>Development Model</span>
+</div>
+
+<span class="badge">{{ sdlc }}</span>
+
+<div class="evidence-box">
+<strong>Knowledge Evidence:</strong>
+<p>{{ sdlc_evidence }}</p>
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-header">
+<span>Project Timeline ({{ rag_days }} Days)</span>
+</div>
+
+{% for phase,days in timeline.items() %}
+
+<div class="resource-box">
+
+<div class="resource-label">{{ phase }}</div>
+
+<div class="progress">
+<div class="progress-bar"
+style="width: {{ (days*100)//rag_days }}%">
+</div>
+</div>
+
+<div class="count">{{ days }}d</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<div class="card">
+
+<div class="card-header">
+<span>Technology Stack</span>
+</div>
+
+<span class="badge">{{ tech_stack }}</span>
+
+<div class="evidence-box">
+<strong>Knowledge Evidence:</strong>
+<p>{{ tech_evidence }}</p>
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-header">
+<span>Resource Allocation</span>
+</div>
+
+<div class="kpi-grid">
+
+<div class="kpi-card">
+<div class="kpi-title">Developers</div>
+<div class="kpi-value">{{ developers }}</div>
+<div class="kpi-sub">Engineering team</div>
+</div>
+
+<div class="kpi-card">
+<div class="kpi-title">Testers</div>
+<div class="kpi-value">{{ testers }}</div>
+<div class="kpi-sub">QA specialists</div>
+</div>
+
+<div class="kpi-card">
+<div class="kpi-title">Project Managers</div>
+<div class="kpi-value">{{ project_managers }}</div>
+<div class="kpi-sub">Coordination leads</div>
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-header">
+<span>Resource Estimation Comparison</span>
+</div>
+
+<table class="comparison-table">
+
+<tr>
+<th>Metric</th>
+<th>Traditional COCOMO</th>
+<th>RAG</th>
+<th>Difference</th>
+</tr>
+
+<tr>
+<td>Team Size(developers)</td>
+<td>{{ traditional_team }}</td>
+<td>{{ rag_team_for_comparison }}</td>
+<td>{{ team_difference }}</td>
+</tr>
+
+<tr>
+<td>Effort (hours)</td>
+<td>{{ traditional_effort }}</td>
+<td>{{ rag_effort_hours }}</td>
+<td>{{ effort_difference }}</td>
+</tr>
+
+<!-- <tr>
+<td>Timeline</td>
+<td>{{ traditional_months }} months</td>
+<td>{{ rag_months }} months</td>
+<td>{{ timeline_difference }} months</td>
+</tr> -->
+
+</table>
+
+<div style="margin-top:20px; padding:15px; background:#ecfdf5; border-left:4px solid #16a34a; border-radius:8px;">
+<b>Insight:</b> {{ efficiency }}
+</div>
+
+</div>
+
+</div>
+<h3>Risk Prediction</h3>
+
+<p>
+Project: {{ session.project_name }} | Risk Prediction: {{ risk }}
+</p>
+</div>
+
+</div>
+
+</body>
+</html>

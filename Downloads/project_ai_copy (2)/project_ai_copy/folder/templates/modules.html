@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RAG-PMS - Modules</title>
+
+    <style>
+
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: #f3f4f6;
+    }
+
+    .layout {
+        display: flex;
+        min-height: 100vh;
+    }
+
+    /* ================= SIDEBAR ================= */
+    .sidebar {
+        width: 260px;
+        background: linear-gradient(180deg, #0f172a, #0b1324);
+        color: white;
+        padding: 30px 25px;
+    }
+
+    .logo {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 40px;
+    }
+
+    .nav-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .nav-item {
+        margin-bottom: 12px;
+    }
+
+    .nav-item a {
+        display: block;
+        padding: 12px 16px;
+        text-decoration: none;
+        color: #cbd5e1;
+        border-radius: 10px;
+        transition: 0.3s ease;
+    }
+
+    .nav-item a:hover {
+        background: #16a34a;
+        color: white;
+        transform: translateX(4px);
+    }
+
+    .nav-item.active a {
+        background: #16a34a;
+        color: white;
+        font-weight: 600;
+    }
+
+    /* ================= MAIN ================= */
+    .main {
+        flex: 1;
+        padding: 40px 50px;
+    }
+
+    /* ===== Section Card ===== */
+    .section-card {
+        background: white;
+        border-radius: 18px;
+        padding: 25px 30px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+        margin-bottom: 25px;
+    }
+
+    .section-title {
+        font-size: 20px;
+        font-weight: 600;
+        color: #0f172a;
+        margin-bottom: 20px;
+    }
+
+    /* ===== Summary ===== */
+    .summary-grid {
+        display: flex;
+        gap: 20px;
+    }
+
+    .summary-box {
+        flex: 1;
+        background: #f8fafc;
+        padding: 20px;
+        border-radius: 16px;
+        text-align: center;
+    }
+
+    .summary-number {
+        font-size: 28px;
+        font-weight: 700;
+        color: #16a34a;
+    }
+
+    .summary-label {
+        font-size: 13px;
+        color: #64748b;
+    }
+
+    /* ===== Table ===== */
+    .modules-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .modules-table thead {
+        background: #0b1b3a;
+        color: white;
+    }
+
+    .modules-table th {
+        padding: 16px;
+        text-align: left;
+        font-size: 14px;
+    }
+
+    .modules-table td {
+        padding: 18px 16px;
+        border-bottom: 1px solid #f1f5f9;
+        font-size: 14px;
+    }
+
+    .modules-table tr:hover {
+        background: #f8fafc;
+    }
+
+    .assigned-name {
+        color: #16a34a;
+        font-weight: 500;
+    }
+
+    .unassigned-name {
+        color: #dc2626;
+        font-weight: 500;
+    }
+
+    .workload-pill {
+        background: #dcfce7;
+        color: #15803d;
+        padding: 6px 14px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .assign-select {
+        padding: 6px 10px;
+        border-radius: 10px;
+        border: 1px solid #cbd5e1;
+        margin-right: 8px;
+    }
+
+    .assign-btn {
+        padding: 6px 14px;
+        border-radius: 10px;
+        border: none;
+        background: #16a34a;
+        color: white;
+        font-size: 13px;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    .assign-btn:hover {
+        background: #15803d;
+    }
+
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2 class="logo">RAG-PMS</h2>
+
+        <ul class="nav-links">
+            <li class="nav-item"><a href="/dashboard">Dashboard</a></li>
+            <li class="nav-item"><a href="#">Timeline</a></li>
+            <li class="nav-item"><a href="/team">Team</a></li>
+            <li class="nav-item"><a href="#">Knowledge</a></li>
+            <li class="nav-item active">
+                <a href="{{ url_for('modules_page') }}">Modules</a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+        <!-- TOP SECTION -->
+        <div class="section-card">
+            <div class="section-title">Project Summary</div>
+
+            <div class="summary-grid">
+                <div class="summary-box">
+                    <div class="summary-number">{{ modules|length }}</div>
+                    <div class="summary-label">Total Modules</div>
+                </div>
+
+                <div class="summary-box">
+                    <div class="summary-number">
+                        {{ modules | selectattr("assigned_to") | list | length }}
+                    </div>
+                    <div class="summary-label">Assigned</div>
+                </div>
+
+                <div class="summary-box">
+                    <div class="summary-number">
+                        {{ modules|length - (modules | selectattr("assigned_to") | list | length) }}
+                    </div>
+                    <div class="summary-label">Unassigned</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODULE TABLE -->
+        <div class="section-card">
+            <div class="section-title">Module Assignment</div>
+
+            <table class="modules-table">
+                <thead>
+                    <tr>
+                        <th>Module</th>
+                        <th>Assigned To</th>
+                        <th>Workload</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                {% for module in modules %}
+                    <tr>
+                        <td>{{ module.module_name }}</td>
+
+                        <td>
+                            {% if module.assigned_to %}
+                                {% for dev in developers %}
+                                    {% if dev.id == module.assigned_to %}
+                                        <span class="assigned-name">
+                                            {{ dev.name }}
+                                        </span>
+                                    {% endif %}
+                                {% endfor %}
+                            {% else %}
+                                <span class="unassigned-name">Not Assigned</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if module.assigned_to %}
+                                {% for dev in developers %}
+                                    {% if dev.id == module.assigned_to %}
+                                        <span class="workload-pill">
+                                            {{ dev.current_workload }} Tasks
+                                        </span>
+                                    {% endif %}
+                                {% endfor %}
+                            {% else %}
+                                —
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <form method="POST"
+                                  action="{{ url_for('assign_module', module_id=module.id) }}">
+
+                                <select name="developer_id" class="assign-select">
+                                    <option value="">Select Developer</option>
+                                    {% for dev in developers %}
+                                        <option value="{{ dev.id }}">
+                                            {{ dev.name }} ({{ dev.current_workload }} tasks)
+                                        </option>
+                                    {% endfor %}
+                                </select>
+
+                                <button type="submit" class="assign-btn">
+                                    {% if module.assigned_to %}
+                                        Change
+                                    {% else %}
+                                        Assign
+                                    {% endif %}
+                                </button>
+
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

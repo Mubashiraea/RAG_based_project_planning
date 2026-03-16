@@ -1,0 +1,107 @@
+Microservices Architecture decomposes a system into independent, loosely coupled services that communicate over APIs. Each service is developed, deployed, and scaled independently.
+Microservices Architecture decomposes a system into independent services that communicate through APIs.
+
+Core Characteristics
+
+Independent deployment of services
+
+Fault isolation
+
+Horizontal scalability
+
+Decentralized data management
+
+DevOps-friendly architecture
+
+Decision Signals
+
+Choose Microservices when the system requires:
+
+Independent services or modules
+
+Large development teams
+
+Cloud-native deployment
+
+High scalability across modules
+
+Frequent deployments
+
+Best Fit Scenarios
+
+Large enterprise applications
+
+E-commerce platforms
+
+SaaS platforms
+
+Fintech systems
+
+Not Recommended When
+
+The system is a small MVP
+
+The team size is small
+
+Operational complexity must remain low
+
+Why This Architecture
+
+Microservices allow independent scaling and deployment of system components, making them ideal for large distributed applications.
+Core Characteristics
+
+Independent deployment of services
+
+Fault isolation
+
+Horizontal scalability
+
+Decentralized data management
+
+Supports large and distributed teams
+
+Strong DevOps and CI/CD orientation
+
+Decision Signals
+
+Microservices architecture is selected when the project description indicates:
+
+Independent deployment requirements
+
+Multiple autonomous teams
+
+Rapid system growth
+
+High scalability demands
+
+Fault tolerance and resilience
+
+Long-term system evolution
+
+Continuous delivery and automation
+
+Not Recommended When
+
+The system is an early-stage MVP
+
+Team size is small
+
+Development timeline is short
+
+Operational simplicity is a priority
+
+Best Fit Scenarios
+
+Large-scale e-commerce platforms
+
+Fintech systems
+
+Cloud-native SaaS platforms
+
+Large enterprise systems with many modules
+
+Systems with high and sustained traffic
+
+Why This Architecture
+
+Microservices enable independent evolution of system components, making them suitable for large, scalable, and long-lived systems.

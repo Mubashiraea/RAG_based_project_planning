@@ -1,0 +1,150 @@
+Spiral model focuses on risk analysis and mitigation.
+
+risk analysis
+risk evaluation
+prototyping
+iterative risk validation
+Decision Signals
+
+Spiral model is selected when:
+
+The project has high technical or business risk
+
+New or unproven technologies are used
+
+Strong validation is required at every stage
+
+Best Fit Scenarios
+
+Banking systems
+
+Medical software
+
+Defense applications
+The Spiral SDLC model combines iterative development with systematic risk analysis.
+Each cycle of the spiral involves planning, risk assessment, development, and evaluation.
+It is suitable for large, complex, and high-risk projects where risk management is critical.
+This model is commonly used in mission-critical systems and research-oriented software.
+The Spiral Software Development Life Cycle model is a risk-driven approach that combines iterative development with systematic risk analysis. Development proceeds in a series of spiral cycles, where each cycle includes planning, risk identification and evaluation, development, and customer review. The primary focus of the Spiral model is early identification and mitigation of risks related to cost, performance, security, and technical feasibility. This model is best suited for large-scale, complex, and high-risk projects where requirements may evolve and risk management is critical. Spiral is often used in research-oriented systems, mission-critical applications, and advanced software projects involving new technologies or significant uncertainty.
+The Spiral Software Development Life Cycle model is a risk-driven iterative model combining development with systematic risk identification and mitigation.
+
+🧱 Structural Characteristics
+
+Each spiral cycle includes:
+
+Planning
+
+Risk Analysis
+
+Engineering
+
+Evaluation
+
+Repeated cycles
+
+Continuous stakeholder evaluation
+
+Strong emphasis on risk assessment
+
+🎯 Strong Decision Signals
+
+Select Spiral when description includes:
+
+“High risk”
+
+“Uncertain requirements”
+
+“New technology”
+
+“Prototype validation”
+
+“Security critical”
+
+“Mission-critical”
+
+“Risk mitigation”
+
+“Feasibility analysis required”
+
+⚠️ When NOT to Use
+
+Small low-risk projects
+
+Simple CRUD systems
+
+Clearly defined requirements
+
+🏢 Best Fit Scenarios
+
+Banking systems
+
+Medical software
+
+Defense systems
+
+Aerospace software
+
+AI research systems
+
+Cybersecurity platforms
+
+🏗 Architecture Compatibility
+
+Often paired with:
+
+Microkernel Architecture
+
+Microservices (complex systems)
+
+Secure distributed systems
+
+🔄 Change Handling
+
+High flexibility
+
+Risk evaluated at every cycle
+
+Suitable for evolving requirements
+Core Identity
+
+Spiral is a risk-driven model where development proceeds through repeated cycles emphasizing risk identification and mitigation.
+
+Mandatory Activation Signals (At least 2 required)
+
+Risk analysis
+
+Feasibility validation
+
+High technical uncertainty
+
+Prototype evaluation
+
+Security-critical validation
+
+Risk mitigation strategy
+
+Strong Supporting Signals
+
+Mission-critical
+
+Banking / Medical / Defense
+
+New or unproven technology
+
+Cost-risk assessment
+
+Deactivation Conditions
+
+Do NOT select Spiral if:
+
+No explicit risk discussion
+
+Simple CRUD system
+
+Small-scale system
+
+Requirements fixed and stable
+
+Change Flexibility Level
+
+High (Risk-controlled)

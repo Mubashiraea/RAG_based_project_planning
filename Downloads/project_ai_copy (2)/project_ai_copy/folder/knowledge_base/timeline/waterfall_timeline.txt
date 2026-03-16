@@ -1,0 +1,7 @@
+In the Waterfall model, the project follows a strict sequential timeline.
+Requirement analysis occupies about 15 percent of the total duration.
+System design takes approximately 20 percent of the time.
+Implementation consumes around 35 percent of the timeline.
+Testing and validation require about 20 percent.
+Deployment and maintenance planning account for the remaining 10 percent.
+Each phase must be completed before the next begins, making Waterfall suitable for fixed-scope projects.

@@ -1,0 +1,48 @@
+Agile is an iterative and adaptive development model focused on continuous customer feedback, short development cycles, and evolving requirements.
+
+Mandatory Activation Signals (At least 2 required)
+
+Select Agile only if description includes at least two of:
+
+Frequent updates
+
+Rapid iteration
+
+Continuous feedback
+
+Sprint-based development
+
+Backlog refinement
+
+Evolving requirements
+
+Adaptive planning
+
+User-driven improvements
+
+Strong Supporting Signals
+
+Startup environment
+
+SaaS product
+
+Continuous integration
+
+Product-based development
+
+Deactivation Conditions
+
+Do NOT select Agile if:
+
+Requirements clearly fixed upfront
+
+Heavy documentation emphasized
+
+Sequential phase approval required
+
+Regulatory or contract-driven system
+
+Risk analysis explicitly central
+Change Flexibility Level:
+
+Very High

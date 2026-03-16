@@ -1,0 +1,21 @@
+<h2>Generated Modules</h2>
+
+<table border="1">
+    <tr>
+        <th>Module Name</th>
+        <th>Assigned To</th>
+    </tr>
+
+    {% for module in modules %}
+    <tr>
+        <td>{{ module.module_name }}</td>
+        <td>
+            {% if module.assigned_to %}
+                {{ module.assigned_to }}
+            {% else %}
+                Not Assigned
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>

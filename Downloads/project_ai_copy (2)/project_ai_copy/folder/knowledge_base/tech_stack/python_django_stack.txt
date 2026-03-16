@@ -1,0 +1,79 @@
+The Python Django technology stack is designed for rapid development and clean, pragmatic design.
+Django provides built-in features such as authentication, ORM, admin interface, and security mechanisms, reducing development effort.
+This stack typically includes Python as the core language, Django for backend development, SQLite or PostgreSQL for data storage, and HTML, CSS, and JavaScript for the frontend.
+It is well suited for data-driven, content-heavy, and user-centric applications.
+Python Django is commonly used for learning management systems, content management platforms, and AI-integrated web applications.
+The Django stack is suitable for structured, data-driven web applications that require rapid development and built-in authentication features. It follows a Model-View-Template architecture and is well suited for content-heavy systems, portals, and academic platforms. Django provides strong security features and ORM-based database management.
+
+Situations Where It Should Be Used
+
+Learning Management Systems
+
+Research portals
+
+Content management systems
+
+Role-based structured applications
+
+Situations Where It Should NOT Be Used
+
+Highly distributed microservices systems
+
+Heavy event-stream processing systems
+
+Large-scale real-time IoT platforms
+Structured, data-driven web application framework emphasizing rapid development and built-in features.
+
+🧱 Core Components
+
+Python
+
+Django
+
+ORM
+
+Built-in authentication
+
+Admin panel
+
+PostgreSQL / SQLite
+
+🎯 Strong Positive Decision Signals
+
+Select Django when:
+
+“Data-driven platform”
+
+“Research portal”
+
+“Learning management system”
+
+“Content-heavy system”
+
+“Admin dashboard”
+
+“Built-in authentication”
+
+“Model-View-Template architecture”
+
+“Rapid development with structured backend”
+
+❌ Strong Negative Signals
+
+Do NOT choose Django if:
+
+Highly distributed microservices
+
+Large-scale IoT streaming
+
+Heavy event-stream processing
+
+Enterprise-level transactional banking
+
+🏗 Architecture Bias
+
+Works well with:
+
+Layered architecture
+
+Incremental development

@@ -1,0 +1,91 @@
+Space-based Architecture Pattern:
+Space-Based Architecture is designed to eliminate database bottlenecks by distributing application state across in-memory data grids.
+
+Core Characteristics
+
+extremely high scalability
+
+distributed in-memory data storage
+
+high availability under extreme load
+
+Decision Signals
+
+Choose Space-Based when the system involves:
+
+millions of concurrent users
+
+unpredictable traffic spikes
+
+web platforms with flash-sale traffic
+
+extremely high read/write concurrency
+
+Best Fit Scenarios
+
+social networks
+
+flash-sale e-commerce platforms
+
+real-time gaming platforms
+
+Not Recommended When
+
+system is primarily IoT-based
+
+workload is event streaming rather than user traffic
+
+the system processes sensor data pipelines
+
+Why This Architecture
+
+Space-Based architecture prevents database bottlenecks in extremely high-traffic systems by distributing application state across memory grids.
+Space-based architecture is designed to eliminate database bottlenecks
+under extreme and unpredictable concurrency by using distributed
+in-memory data grids instead of centralized persistence.
+
+
+Space-based Architecture focuses on scalability by eliminating the central database bottleneck and using distributed in-memory data grids.
+
+Key Characteristics
+
+Extremely high scalability
+
+Handles unpredictable traffic
+
+High availability
+Decision Signals:
+Space-based architecture is selected when the system must handle
+unpredictable traffic spikes and extremely high concurrency.
+
+Not Recommended When:
+- Traffic patterns are predictable
+- Budget or infrastructure resources are limited
+
+
+Best Fit Scenarios
+
+Social networks
+
+Flash-sale e-commerce platforms
+
+Systems with unpredictable user spikes
+
+Best For: Huge traffic applications needing high throughput and concurrency.
+
+✔ Example Projects
+
+Social Networks: Systems with unpredictable user surges (e.g., viral content spikes).
+
+Flash Sale Platforms: High concurrency retail (discounts or limited sales) requiring memory-cache scaling.
+
+Real-Time Gaming Platforms: Games that require simultaneous sessions at peak loads.
+
+📌 Why: Eliminates database bottlenecks using distributed in-memory data grids.
+Limitations
+
+Complex to design and manage
+
+Higher infrastructure cost
+
+Not suitable for low-budget or early-stage projects

@@ -1,0 +1,13 @@
+Project Type: Startup MVP Web Application
+Architecture: Layered Architecture
+SDLC Model: Agile
+Complexity: Moderate
+Timeline: 4 months
+
+Team Composition:
+Developers: 4
+Testers: 1
+Project Manager: 1
+
+Description:
+Rapid development required with limited resources and evolving requirements.

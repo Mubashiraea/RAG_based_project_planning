@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Team | RAG PMS</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #f3f4f6;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(180deg,#0f172a,#0b1324);
+            color: white;
+            padding: 30px 25px;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 45px;
+        }
+
+        .nav-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .nav-item {
+            margin-bottom: 12px;
+        }
+
+        .nav-item a {
+            display: block;
+            padding: 14px 18px;
+            text-decoration: none;
+            color: #cbd5e1;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .nav-item a:hover,
+        .nav-item.active a {
+            background: #16a34a;
+            color: white;
+        }
+
+        /* Main */
+        .main {
+            flex: 1;
+            padding: 40px 60px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #1e293b;
+        }
+
+        h3 {
+            margin-top: 30px;
+            color: #334155;
+        }
+
+        /* Warning box */
+        .warning {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 12px 18px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        /* Grid */
+        .employee-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        /* Card */
+        .employee-card {
+            position: relative;
+            background: white;
+            padding: 30px 20px 20px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+            transition: 0.3s ease;
+        }
+
+        .employee-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+        }
+
+        .employee-card.recommended {
+            border: 2px solid #16a34a;
+        }
+
+        /* Image */
+        .profile-img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+
+        /* Actions */
+        .card-actions {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            display: flex;
+            gap: 8px;
+            opacity: 0;
+            transition: 0.3s ease;
+        }
+
+        .employee-card:hover .card-actions {
+            opacity: 1;
+        }
+
+        .action-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: none;
+            color: white;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .add-btn {
+            background: #16a34a;
+        }
+
+        .remove-btn {
+            background: #ef4444;
+        }
+
+        .role {
+            font-weight: 600;
+            color: #475569;
+            margin: 5px 0;
+        }
+
+        .info {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .ai-badge {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 4px 10px;
+            font-size: 11px;
+            background: #16a34a;
+            color: white;
+            border-radius: 20px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <div class="sidebar">
+    <h2 class="logo">RAG-PMS</h2>
+
+    <ul class="nav-links">
+        <li class="nav-item">
+            <a href="/dashboard">Dashboard</a>
+        </li>
+
+        <li class="nav-item">
+            <a href="#">Timeline</a>
+        </li>
+
+        <li class="nav-item active">
+            <a href="/team">Team</a>
+        </li>
+
+        <li class="nav-item">
+            <a href="#">Knowledge</a>
+        </li>
+    </ul>
+</div>
+
+    <div class="main">
+
+        <h1>AI Recommended Team</h1>
+
+        <!-- Shortage Warnings -->
+        {% if dev_shortage > 0 %}
+        <div class="warning">⚠ Not enough Developers. Short by {{ dev_shortage }}</div>
+        {% endif %}
+
+        {% if tester_shortage > 0 %}
+        <div class="warning">⚠ Not enough Testers. Short by {{ tester_shortage }}</div>
+        {% endif %}
+
+        {% if pm_shortage > 0 %}
+        <div class="warning">⚠ Not enough Project Managers. Short by {{ pm_shortage }}</div>
+        {% endif %}
+
+        <!-- Recommended -->
+        <h3>Recommended Members</h3>
+        <div class="employee-grid">
+            {% for role, members in recommended.items() %}
+                {% for user in members %}
+                <div class="employee-card recommended">
+
+                    <div class="card-actions">
+                        <form action="/assign/{{ user.id }}" method="POST">
+    <button type="submit" class="add-btn">+</button>
+</form>
+                        <button class="action-btn remove-btn">✕</button>
+                    </div>
+
+                    <img src="https://ui-avatars.com/api/?name={{ user.name }}" class="profile-img">
+
+                    <h4>{{ user.name }}</h4>
+                    <div class="role">{{ user.role }}</div>
+                    <div class="info">{{ user.experience_years }} yrs experience</div>
+                    <div class="info">{{ user.skills }}</div>
+
+                    <div class="ai-badge">AI Selected</div>
+                </div>
+                {% endfor %}
+            {% endfor %}
+        </div>
+
+        <h3>Available Employees</h3>
+        <div class="employee-grid">
+            {% for user in all_employees %}
+            <div class="employee-card">
+                <img src="https://ui-avatars.com/api/?name={{ user.name }}" class="profile-img">
+                <h4>{{ user.name }}</h4>
+                <div class="role">{{ user.role }}</div>
+                <div class="info">{{ user.experience_years }} yrs experience</div>
+                <div class="info">{{ user.skills }}</div>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
